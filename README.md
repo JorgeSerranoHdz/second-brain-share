@@ -1,113 +1,115 @@
-# Second Brain — Sistema agnóstico con Obsidian + Agente IA
+# Second Brain — Tool-Agnostic Obsidian + AI Agent System
 
-Un **Second Brain minimalista, automatizado y agnóstico de herramienta** que combina dos capas desacopladas en un único vault de Obsidian (100 % nativo, **0 plugins comunitarios**):
+A **minimalist, automated, tool-agnostic Second Brain** combining two decoupled layers inside a single Obsidian vault (100% native, **zero community plugins required**):
 
-1. **Aprendizaje y conocimiento duradero (`Conocimiento/`, `Fuentes/`):** tutoría guiada por dependencias, registro selectivo de conceptos autónomos y práctica de recuperación activa basada en evidencia real (sin confundir «nota generada por IA» con haber aprendido algo).
-2. **Operación personal ligera (`Tareas/`, `Diario/`, `Proyectos/`, `Inbox/`):** tablero visual de tareas con prioridades y deadlines en Obsidian Bases, diario cronológico mensual, gestión de proyectos e incubadora de ideas, actualizable desde un solo dictado diario.
+1. **Durable Learning & Knowledge (`Knowledge/`, `Sources/`):** dependency-ordered AI tutoring, selective capture of standalone concepts, and active recall practice backed by real dated evidence (never mistaking an AI-written note for actual mastery).
+2. **Lightweight Personal Operations (`Tasks/`, `Daily/`, `Projects/`, `Inbox/`):** interactive task tables with priorities and deadlines powered by Obsidian Bases, monthly chronological logs, project tracking, and an ideas incubator — all updated from a single voice or text daily dump.
 
-Funciona con cualquier agente que lea `AGENTS.md` y `.agents/skills/` (Antigravity, Claude Code, Codex CLI, Cursor, etc.).
+Works with any AI agent that reads `AGENTS.md` and `.agents/skills/` (Antigravity, Claude Code, Codex CLI, Cursor, etc.).
 
 ---
 
-## Cómo funciona
+## How It Works
 
 ```text
-Hablas o dictas al agente (voz o texto)
-                │
-                ▼
-  El agente lee AGENTS.md + Sistema/Indice.json
-  y aplica automáticamente la skill adecuada
-                │
-    ┌───────────┼───────────┬───────────────┐
-    ▼           ▼           ▼               ▼
-Tareas/     Proyectos/  Conocimiento/    Diario/
-(tabla      (activos    (conceptos       (resumen
-Bases)      e ideas)    + evidencia)     mensual)
-                │
-                ▼
-  Visualizas y editas con 1 clic en Obsidian (Inicio.md)
+You speak or type naturally to your AI agent (voice or text)
+                          │
+                          ▼
+   The agent reads AGENTS.md + System/Index.json
+   and automatically applies the right skill(s)
+                          │
+     ┌────────────────────┼────────────────┬───────────────┐
+     ▼                    ▼                ▼               ▼
+  Tasks/              Projects/        Knowledge/       Daily/
+  (Bases table        (Active &        (Concepts &      (Monthly
+   + deadlines)        Ideas)           evidence)        summary)
+                          │
+                          ▼
+     View & edit inline with 1 click in Obsidian (Home.md)
 ```
 
 ---
 
-## Instalación en 3 pasos (2 minutos)
+## 3-Step Setup (2 Minutes)
 
-### 1. Clona o descarga el repositorio
+### 1. Clone or download this template
 ```bash
-git clone https://github.com/JorgeSerranoHdz/second-brain-share.git Mi-Second-Brain
-cd Mi-Second-Brain
+git clone https://github.com/JorgeSerranoHdz/second-brain-share.git My-Second-Brain
+cd My-Second-Brain
 ```
-*(Si quieres usarlo como tu propio vault personal independiente, puedes borrar la carpeta `.git` tras clonarlo o crear tu propio repositorio privado / activar Obsidian Sync.)*
+*(If you want a fresh private vault, remove the `.git` folder after cloning, or connect it to your own private repo / Obsidian Sync.)*
 
-### 2. Ábrelo en Obsidian
-1. Abre **Obsidian** (recomendado **v1.12+** con el plugin nativo **Bases** activado).
-2. Pulsa **Abrir carpeta como vault** y selecciona la carpeta `Mi-Second-Brain`.
-3. Abre **`Inicio.md`** y añádela a **Marcadores** (o fíjala como primera pestaña).
-   - No necesitas instalar ningún plugin comunitario: las 5 vistas (`Tareas`, `Proyectos`, `Para practicar`, `Conocimientos`, `Recursos`) usan **Obsidian Bases** nativo.
+### 2. Open it in Obsidian
+1. Open **Obsidian** (**v1.12+** recommended, with the core **Bases** plugin enabled).
+2. Choose **Open folder as vault** and select `My-Second-Brain`.
+3. Open **`Home.md`** and bookmark or pin it as your first tab.
+   - No third-party plugins needed: all 5 database views (`Tasks`, `Projects`, `To Practice`, `Knowledge`, `Sources`) run on native **Obsidian Bases**.
 
-### 3. Ábrelo con tu agente IA y rellena tu `About Me` por voz
-Abre la carpeta `Mi-Second-Brain` desde tu agente IA habitual (terminal o IDE) y completa tu perfil en **`Sistema/Perfil.md`** en 2 minutos usando voz o dictado (ver sección siguiente).
-
----
-
-## Primer paso obligatorio: rellena tu Perfil (`About Me`) hablando por voz
-
-Antes de empezar a estudiar o gestionar proyectos, dale contexto al agente sobre quién eres. La forma más rápida y natural es **activar el micrófono / dictado de voz** y hablar libremente durante 2–3 minutos cubriendo estos puntos:
-
-1. **A qué te dedicas actualmente:** tu rol, tipo de proyectos que llevas, qué problemas resuelves en tu día a día (sin incluir datos confidenciales de tu empresa).
-2. **Formación y experiencia previa:** estudios, trayectoria y áreas en las que ya tienes base práctica.
-3. **Qué conocimientos tienes y cuáles quieres reforzar:** qué dominas con soltura, qué temas quieres aprender desde cero o profundizar (técnicos o de cualquier disciplina).
-4. **Dirección y objetivos:** hacia dónde quieres crecer profesional o personalmente en los próximos meses.
-5. **Cómo te gusta aprender y trabajar:** nivel de rigor preferido, si prefieres teoría primero o casos prácticos, si prefieres explicaciones breves y directas, cuánta estructura te ayuda sin agobiarte.
-6. **Tus herramientas y libretas:** si usas papel/iPad para esquemas o ejercicios, si sueles dictar al final del día, etc.
-7. **Intereses fuera del trabajo:** hobbies, lecturas, ciencia, historia, deportes, música o cualquier curiosidad que también quieras guardar aquí.
-
-### Prompt listo para copiar y pegar
-Activa el dictado por voz en tu agente y di (o pega antes de tu audio):
-
-> **«Vamos a configurar mi perfil del Second Brain (`Sistema/Perfil.md`). Voy a hablarte libremente de mí y quiero que lo estructures de forma clara, honesta y sin asumir dominio en temas que no he mencionado. Aquí va: [tu dictado por voz].»**
-
-La skill [`configurar-perfil`](.agents/skills/configurar-perfil/SKILL.md) se encargará de organizar tu perfil en `Sistema/Perfil.md` y preguntarte brevemente solo si falta algún detalle útil.
+### 3. Open it with your AI agent and fill out your `About Me` by voice
+Open `My-Second-Brain` in your preferred AI agent (CLI or IDE) and populate **`System/Profile.md`** in 2–3 minutes using voice dictation (see below).
 
 ---
 
-## Qué incluye el sistema
+## First Step: Fill Out Your Profile (`About Me`) by Voice
 
-### Estructura del vault
-| Ruta | Propósito |
+Before studying or tracking projects, give the agent context about who you are so it calibrates depth, examples, and recommendations.
+
+**Fastest workflow (2–3 minutes):** turn on **voice dictation / microphone** in your AI agent and talk freely about these points:
+
+1. **What you currently do:** your role or field of study, typical projects, and day-to-day problems you solve (keep company secrets out).
+2. **Background & experience:** education, career path, and domains where you already have hands-on experience.
+3. **What you know vs. what you want to learn:** skills you are comfortable with and topics you want to learn from scratch or strengthen.
+4. **Direction & goals:** where you want to grow professionally or personally over the next few months.
+5. **How you like to learn & work:** preferred rigor, theory-first vs. example-first, concise vs. detailed explanations, and how much structure helps without creating overhead.
+6. **Tools & physical workflow:** whether you use notebooks/iPad for derivations or diagrams, whether you like dictating end-of-day dumps, etc.
+7. **Interests outside work:** hobbies, books, science, history, sports, music, or any curiosity you also want to explore here.
+
+### Ready-to-Use Prompt
+Enable voice input in your agent and say (or paste right before your transcript):
+
+> **"Let's set up my Second Brain profile (`System/Profile.md`). I'm going to talk freely about myself — organize it clearly and honestly without assuming mastery in topics I didn't claim. Here goes: [your voice dictation]."**
+
+The [`setup-profile`](.agents/skills/setup-profile/SKILL.md) skill will structure `System/Profile.md` cleanly and ask at most 2–3 brief follow-up questions if anything important is missing.
+
+---
+
+## What's Inside
+
+### Vault Layout
+| Path | Purpose |
 | --- | --- |
-| `Inicio.md` | Centro de mando visual: incrusta foco (máx. 3 tareas), proyectos activos y conceptos a practicar. |
-| `Tareas/` + `Sistema/Tareas.base` | Una nota ligera por tarea de resultado (`P1`/`P2`/`P3`, estado, proyecto, deadline con semáforo automático). |
-| `Diario/` | Registro cronológico mensual (`YYYY-MM.md`). Solo guarda días con ingesta real. |
-| `Proyectos/` + `Sistema/Proyectos.base` | Proyectos activos, estudios con objetivo propio e ideas (pestañas separadas `Activos` / `Ideas`). |
-| `Conocimiento/` + `Sistema/Conocimientos.base` | Conceptos autónomos y reutilizables, con `uso` (`consulta`/`aprender`) y `ultima_evidencia`. |
-| `Fuentes/` + `Sistema/Recursos.base` | Libros, papers, cursos, repositorios y artículos con procedencia y avance real. |
-| `Inbox/` | Capturas rápidas ambiguas que aún no tienen destino claro. |
-| `Adjuntos/` | PDFs y fotos selectivas de apuntes o diagramas. |
-| `Sistema/` | `Convenciones.md`, `Perfil.md`, `Indice.json`, plantillas y vistas `.base`. |
-| `.agents/skills/` | 7 skills estándar e interoperables que el agente combina automáticamente. |
-| `scripts/` | Verificador estructural (`verificar_vault.py`), indexador (`indexar_vault.py`) y tests (Python stdlib, 0 dependencias). |
+| `Home.md` | Visual command center embedding In Focus tasks (max 3), Active Projects, and To Practice concepts. |
+| `Tasks/` + `System/Tasks.base` | One lightweight note per outcome task (`P1`/`P2`/`P3`, status, linked project, deadline with visual timeline badge). |
+| `Daily/` | Lightweight monthly log (`YYYY-MM.md`). Only records days with actual input. |
+| `Projects/` + `System/Projects.base` | Active projects, goal-driven studies, and ideas (separate `Active` / `Ideas` tabs). |
+| `Knowledge/` + `System/Knowledge.base` | Standalone, reusable concepts with `intent` (`reference`/`learn`) and `last_evidence`. |
+| `Sources/` + `System/Sources.base` | Papers, books, courses, articles, and repos with provenance and real progress. |
+| `Inbox/` | Ambiguous quick captures that do not yet have a clear home. |
+| `Attachments/` | PDFs and selective photos of handwritten notes or diagrams. |
+| `System/` | `Conventions.md`, `Profile.md`, `Index.json`, templates, and `.base` views. |
+| `.agents/skills/` | 7 standard, interoperable skills automatically orchestrated by the agent. |
+| `scripts/` | Structural verifier (`verify_vault.py`), idempotent indexer (`index_vault.py`), and unit tests (Python stdlib, zero dependencies). |
 
-### Las 7 skills que coordina el agente automáticamente
-No necesitas invocarlas por nombre; basta hablar en lenguaje natural:
-- **`configurar-perfil`**: crea o actualiza tu `Sistema/Perfil.md` a partir de un dictado libre.
-- **`procesar-ingesta`**: convierte un volcado diario en entradas de `Diario/YYYY-MM.md`, tareas en `Tareas/`, cambios en `Proyectos/` e ideas.
-- **`consolidar-conocimiento`**: dirige tutorías por bloques y decide qué merece guardarse en `Conocimiento/` y `Fuentes/`.
-- **`repasar-conocimiento`**: plantea preguntas de recuperación activa esperando tu intento y registra evidencia real con fecha.
-- **`investigar-tema`**: contrasta dudas con fuentes primarias y recomienda lecturas sin ensuciar el vault.
-- **`registrar-proyecto`**: mantiene proyectos de trabajo, estudio o personales, decisiones, experimentos, ideas y aplicaciones situadas.
-- **`revisar-pulso`**: auditoría de foco bajo demanda (*«¿cómo llevo todo?»*, *«ordéname el foco»*).
+### The 7 Agent Skills (Automatic Intent Routing)
+You never need to invoke skill names manually — just speak naturally:
+- **`setup-profile`**: builds or updates `System/Profile.md` from a free-form voice or text dump.
+- **`process-daily-dump`**: turns an end-of-day dump into `Daily/YYYY-MM.md` entries, `Tasks/` updates, `Projects/` deltas, and ideas.
+- **`consolidate-knowledge`**: leads dependency-ordered tutoring sessions and selectively saves reusable notes in `Knowledge/` and `Sources/`.
+- **`review-knowledge`**: runs active recall and application practice — waits for your attempt first, then logs dated evidence.
+- **`research-topic`**: cross-checks questions against primary sources and recommends readings without polluting your vault.
+- **`track-project`**: maintains work, study, or personal projects, decisions, experiments, ideas, and situated applications.
+- **`review-pulse`**: on-demand clarity & focus audit (*"How am I doing?"*, *"Help me refocus"*).
 
 ---
 
-## Verificación local (0 dependencias)
+## Local Verification (Zero Dependencies)
 
-Incluye scripts en Python estándar (sin `pip` ni entornos virtuales):
+Standard-library Python scripts (no `pip` or virtualenv required):
 
 ```bash
-python3 scripts/verificar_vault.py     # Valida enlaces, anclas, frontmatter, áreas y límite de foco
-python3 scripts/indexar_vault.py       # Genera Sistema/Indice.json de forma idempotente
+python3 scripts/verify_vault.py     # Checks wikilinks, anchors, frontmatter, areas, and WIP limits
+python3 scripts/index_vault.py      # Generates System/Index.json idempotently
 python3 -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-Consulta **[GUIA-DE-USO.md](GUIA-DE-USO.md)** para ejemplos prácticos del día a día, gestión de tareas, estados de aprendizaje y buenas prácticas de privacidad.
+See **[USER-GUIDE.md](USER-GUIDE.md)** for everyday examples, task lifecycle rules, learning states, and privacy guidelines.

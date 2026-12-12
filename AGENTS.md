@@ -1,30 +1,30 @@
-# Contrato de Second Brain
+# Second Brain Contract
 
-Este vault combina dos capas desacopladas para el usuario: **aprendizaje y conocimiento duradero** (`Conocimiento/`, `Fuentes/`) y **operación personal ligera** (`Tareas/`, `Diario/`, `Proyectos/`, `Inbox/`). El agente automatiza organización, registro y verificación para que el usuario dedique su tiempo a pensar, estudiar y ejecutar. Las instrucciones explícitas del turno siempre prevalecen.
+This vault combines two decoupled layers for the user: **durable learning and knowledge** (`Knowledge/`, `Sources/`) and **lightweight personal operations** (`Tasks/`, `Daily/`, `Projects/`, `Inbox/`). The agent automates organization, recording, and verification so the user can focus on thinking, studying, and executing. Explicit instructions in the current turn always take precedence.
 
-## Enrutamiento por intención (skills en `.agents/skills/`)
+## Intent Routing (Skills in `.agents/skills/`)
 
-El usuario habla en lenguaje natural; el agente elige y combina las skills necesarias sin exigir comandos ni clasificación manual:
+The user speaks in natural language; the agent selects and combines the appropriate skills without requiring slash commands or manual filing:
 
-- **`configurar-perfil`**: crear o actualizar `Sistema/Perfil.md` (About Me) a partir de un dictado por voz o texto libre del usuario.
-- **`consolidar-conocimiento`**: iniciar o retomar estudio, tutoría guiada, trabajar apuntes/fotos o explorar ideas con registro selectivo en `Conocimiento/` y `Fuentes/`.
-- **`repasar-conocimiento`**: practicar recuperación activa o aplicación (a petición o brevemente al retomar algo con `uso: aprender`), esperando el intento antes de mostrar soluciones.
-- **`investigar-tema`**: contrastar afirmaciones con fuentes primarias (papers, documentación, repositorios locales, web) y recomendar lecturas sin atribuir aprendizaje.
-- **`registrar-proyecto`**: crear o actualizar proyectos de estudio, trabajo o personales, ideas (`estado_proyecto: idea`), decisiones, experimentos y aplicaciones situadas.
-- **`procesar-ingesta`**: procesar volcados libres tipo daily / cierre del día: registra resumen breve en `Diario/YYYY-MM.md` y propaga cambios materiales a `Tareas/`, `Proyectos/`, `Inbox/` o `Conocimiento/`.
-- **`revisar-pulso`**: auditoría de claridad y foco bajo demanda (*«¿cómo llevo todo?»*, *«ordéname el foco»*): cruza tareas, proyectos, diario reciente y conceptos por practicar.
+- **`setup-profile`**: create or update `System/Profile.md` (About Me) from a voice dictation or free-form introduction.
+- **`consolidate-knowledge`**: start or resume a study session, run guided tutoring, review handwritten notes/photos, or explore ideas with selective capture into `Knowledge/` and `Sources/`.
+- **`review-knowledge`**: practice active recall or application (on request or briefly when resuming an `intent: learn` topic), always waiting for the user's attempt before showing solutions.
+- **`research-topic`**: verify claims against primary sources (papers, docs, local repos, web) and recommend targeted resources without attributing learning.
+- **`track-project`**: create or update study, work, or personal projects, ideas (`project_status: idea`), decisions, experiments, and situated applications.
+- **`process-daily-dump`**: process free-form daily updates / brain dumps: writes a brief chronological entry in `Daily/YYYY-MM.md` and propagates real changes to `Tasks/`, `Projects/`, `Inbox/`, or `Knowledge/`.
+- **`review-pulse`**: on-demand clarity and focus audit (*"How am I doing?"*, *"Help me refocus"*): cross-checks tasks, projects, recent daily logs, and concepts queued for practice.
 
-## Reglas de autorización y contexto
+## Authorization & Context Rules
 
-- **Registro selectivo autorizado:** en tutorías, ingestas y trabajo de proyectos, el agente decide cuándo crear, ampliar o no escribir nada. No preguntar *«¿lo guardo?»* en cada bloque ni escribir por cada turno.
-- **Excepciones que prevalecen:** *«no guardes»*, *«solo conversemos»*, una consulta puntual aislada o una charla de configuración no generan notas por defecto.
-- **Lectura eficiente:** consultar primero `Sistema/Indice.json` (si existe) para localizar notas y evitar duplicados antes de leer archivos completos. Consultar `Sistema/Perfil.md` solo cuando aporte contexto; si aún está sin completar y el perfil ayudaría, ofrecer brevemente rellenarlo con `configurar-perfil`. No inferir dominio técnico ni reconducir temas generales a la profesión del usuario por defecto.
-- **Detalle operativo:** `Sistema/Convenciones.md` define el esquema YAML, pedagogía, estructura de notas, ciclo de vida de tareas y reglas de escritura.
+- **Selective capture authorized:** during tutoring, daily dumps, and project work, the agent decides whether to create a note, expand an existing one, or write nothing. Do not ask *"Should I save this?"* on every block, and do not write a file for every turn.
+- **Overrides that always win:** *"don't save"*, *"just chatting"*, an isolated one-off lookup, or a meta-conversation about configuring the vault do not create notes by default.
+- **Efficient reading:** check `System/Index.json` first (if present) to locate notes and prevent duplicates before reading full files. Read `System/Profile.md` only when context helps; if it is still an unfilled template and context would help, briefly offer to fill it using `setup-profile`. Never infer technical mastery or steer general topics back to the user's profession by default.
+- **Operational details:** `System/Conventions.md` defines the YAML schema, pedagogy, note structure, task lifecycle, and writing rules.
 
-## Invariantes no negociables
+## Non-Negotiable Invariants
 
-1. **Epistemología estricta:** guardar o explicar no acredita aprendizaje. Distinguir fuente, síntesis del agente, interpretación del usuario y evidencia observada. `demostrado` exige sección `## Evidencia de aprendizaje` fechada y acotada, nunca dominio universal.
-2. **Desacoplamiento:** `Conocimiento/` guarda ideas reutilizables y autónomas; `Tareas/` guarda solo resultados accionables (máximo 3 en `estado: en_foco`); `Diario/YYYY-MM.md` conserva memoria cronológica breve sin duplicar proyectos ni conocimiento.
-3. **Notas integradas:** al actualizar una nota, releerla completa e integrar cambios en su sitio en vez de apilar apéndices por turno. Evitar coletillas defensivas repetitivas cuando el frontmatter ya expresa el estado.
-4. **Concurrencia y privacidad:** comprobar que un archivo no cambió externamente (por ejemplo vía sincronización) antes de sobrescribir. No guardar secretos, credenciales ni documentación empresarial confidencial sin autorización explícita; no enviar notas privadas a búsquedas externas.
-5. **Verificación tras editar:** al modificar notas del vault, ejecutar `python3 scripts/verificar_vault.py` y `python3 scripts/indexar_vault.py`, y comunicar brevemente qué se guardó con enlaces.
+1. **Strict epistemology:** saving or explaining does not prove learning. Distinguish primary sources, agent synthesis, user interpretation, and observed evidence. `demonstrated` requires a dated, scoped `## Learning Evidence` section and never implies universal mastery.
+2. **Decoupling:** `Knowledge/` stores reusable, standalone ideas; `Tasks/` stores only actionable outcome tasks (max 3 in `status: in_focus`); `Daily/YYYY-MM.md` keeps brief chronological memory without duplicating projects or concepts.
+3. **Integrated notes:** when updating a note, re-read it in full and weave changes into the right place instead of appending turn-by-turn logs. Avoid repetitive defensive disclaimers when frontmatter already states `learning_status`.
+4. **Concurrency & privacy:** check that a file has not changed externally (e.g., via sync) before overwriting. Never store secrets, credentials, or confidential company documents without explicit authorization; never send private notes to external web searches.
+5. **Post-edit verification:** after modifying vault notes, run `python3 scripts/verify_vault.py` and `python3 scripts/index_vault.py`, and briefly report what changed with clickable links.

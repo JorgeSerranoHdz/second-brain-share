@@ -1,6 +1,6 @@
 {
   "alwaysUpdateLinks": true,
-  "attachmentFolderPath": "Adjuntos",
+  "attachmentFolderPath": "Attachments",
   "newFileLocation": "folder",
   "newFileFolderPath": "Inbox"
 }
