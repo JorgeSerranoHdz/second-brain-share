@@ -1,0 +1,31 @@
+filters:
+  and:
+    - file.inFolder("Conocimiento")
+    - file.ext == "md"
+    - note.tipo == "conocimiento"
+    - note.uso == "aprender"
+properties:
+  file.name:
+    displayName: Concepto
+  note.estado_aprendizaje:
+    displayName: Estado
+  note.ultima_evidencia:
+    displayName: Última evidencia
+  note.areas:
+    displayName: Áreas
+  note.updated:
+    displayName: Actualizado
+views:
+  - type: table
+    name: Para practicar
+    sort:
+      - property: note.ultima_evidencia
+        direction: ASC
+      - property: note.updated
+        direction: ASC
+    order:
+      - file.name
+      - note.estado_aprendizaje
+      - note.ultima_evidencia
+      - note.areas
+      - note.updated

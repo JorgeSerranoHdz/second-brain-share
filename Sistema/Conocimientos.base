@@ -1,0 +1,31 @@
+filters:
+  and:
+    - file.inFolder("Conocimiento")
+    - file.ext == "md"
+    - note.tipo == "conocimiento"
+properties:
+  file.name:
+    displayName: Concepto
+  note.areas:
+    displayName: Áreas
+  note.estado_aprendizaje:
+    displayName: Estado
+  note.uso:
+    displayName: Uso
+  note.ultima_evidencia:
+    displayName: Última evidencia
+  note.updated:
+    displayName: Actualizado
+views:
+  - type: table
+    name: Conocimientos
+    sort:
+      - property: note.updated
+        direction: DESC
+    order:
+      - file.name
+      - note.areas
+      - note.estado_aprendizaje
+      - note.uso
+      - note.ultima_evidencia
+      - note.updated

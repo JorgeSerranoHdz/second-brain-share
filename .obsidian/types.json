@@ -1,0 +1,23 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "tipo": "text",
+    "areas": "multitext",
+    "created": "date",
+    "updated": "date",
+    "estado_fuente": "text",
+    "estado_aprendizaje": "text",
+    "uso": "text",
+    "ultima_evidencia": "date",
+    "estado_proyecto": "text",
+    "ambito": "text",
+    "rol": "text",
+    "proyecto": "text",
+    "estado": "text",
+    "prioridad": "text",
+    "fecha_limite": "date",
+    "completada": "date"
+  }
+}

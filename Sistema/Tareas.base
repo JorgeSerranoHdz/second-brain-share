@@ -1,0 +1,115 @@
+filters:
+  and:
+    - file.inFolder("Tareas")
+    - file.ext == "md"
+    - note.tipo == "tarea"
+formulas:
+  plazo: 'if(fecha_limite, if((fecha_limite - today()).days.round() < 0, "🔴 Vencida (" + (fecha_limite - today()).days.round() + "d)", if((fecha_limite - today()).days.round() == 0, "🟠 Hoy", if((fecha_limite - today()).days.round() <= 3, "🟡 En " + (fecha_limite - today()).days.round() + "d", "En " + (fecha_limite - today()).days.round() + "d"))), "")'
+  prioridad_visual: 'if(prioridad == "P1", "🔴 P1", if(prioridad == "P2", "🟡 P2", if(prioridad == "P3", "⚪ P3", "")))'
+properties:
+  file.name:
+    displayName: Tarea
+  note.estado:
+    displayName: Estado
+  note.prioridad:
+    displayName: Prioridad
+  note.ambito:
+    displayName: Ámbito
+  note.proyecto:
+    displayName: Proyecto
+  note.fecha_limite:
+    displayName: Fecha límite
+  note.completada:
+    displayName: Completada
+  note.updated:
+    displayName: Actualizada
+  formula.plazo:
+    displayName: Plazo
+  formula.prioridad_visual:
+    displayName: Nivel
+views:
+  - type: table
+    name: En foco
+    filters:
+      and:
+        - note.estado == "en_foco"
+    sort:
+      - property: note.prioridad
+        direction: ASC
+      - property: note.fecha_limite
+        direction: ASC
+    order:
+      - file.name
+      - formula.prioridad_visual
+      - formula.plazo
+      - note.fecha_limite
+      - note.proyecto
+      - note.ambito
+      - note.estado
+  - type: table
+    name: Activas
+    filters:
+      and:
+        - note.estado != "hecha"
+        - note.estado != "descartada"
+    sort:
+      - property: note.prioridad
+        direction: ASC
+      - property: note.fecha_limite
+        direction: ASC
+    order:
+      - file.name
+      - note.estado
+      - note.prioridad
+      - formula.plazo
+      - note.fecha_limite
+      - note.proyecto
+      - note.ambito
+  - type: table
+    name: Por proyecto
+    filters:
+      and:
+        - note.estado != "hecha"
+        - note.estado != "descartada"
+    groupBy:
+      property: note.proyecto
+      direction: ASC
+    sort:
+      - property: note.prioridad
+        direction: ASC
+      - property: note.fecha_limite
+        direction: ASC
+    order:
+      - file.name
+      - note.estado
+      - formula.prioridad_visual
+      - formula.plazo
+      - note.fecha_limite
+      - note.ambito
+  - type: table
+    name: En espera
+    filters:
+      and:
+        - note.estado == "en_espera"
+    sort:
+      - property: note.updated
+        direction: ASC
+    order:
+      - file.name
+      - formula.prioridad_visual
+      - note.proyecto
+      - note.fecha_limite
+      - note.updated
+  - type: table
+    name: Completadas
+    filters:
+      and:
+        - note.estado == "hecha"
+    sort:
+      - property: note.completada
+        direction: DESC
+    order:
+      - file.name
+      - note.proyecto
+      - note.ambito
+      - note.completada

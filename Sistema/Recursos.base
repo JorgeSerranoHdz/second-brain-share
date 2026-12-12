@@ -1,0 +1,25 @@
+filters:
+  and:
+    - file.inFolder("Fuentes")
+    - file.ext == "md"
+    - note.tipo == "fuente"
+properties:
+  file.name:
+    displayName: Recurso
+  note.estado_fuente:
+    displayName: Estado
+  note.areas:
+    displayName: Áreas
+  note.updated:
+    displayName: Actualizado
+views:
+  - type: table
+    name: Recursos
+    sort:
+      - property: note.updated
+        direction: DESC
+    order:
+      - file.name
+      - note.estado_fuente
+      - note.areas
+      - note.updated
